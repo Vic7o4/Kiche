@@ -1,0 +1,234 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Dashboard - Kiambu Chess Admin{% endblock %}
+
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <!-- Stats Cards -->
+    <div class="bg-white overflow-hidden shadow rounded-lg">
+        <div class="p-5">
+            <div class="flex items-center">
+                <div class="flex-shrink-0 bg-indigo-500 rounded-md p-3">
+                    <i class="fas fa-users text-white text-xl"></i>
+                </div>
+                <div class="ml-5 w-0 flex-1">
+                    <dl>
+                        <dt class="text-sm font-medium text-gray-500 truncate">Total Members</dt>
+                        <dd class="flex items-baseline">
+                            <div class="text-2xl font-semibold text-gray-900" id="total-members">0</div>
+                            <div class="ml-2 flex items-baseline text-sm font-semibold text-green-600">
+                                <span class="sr-only">Increased by</span>
+                                <span id="member-growth">0</span>%
+                            </div>
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+        <div class="bg-gray-50 px-5 py-3">
+            <div class="text-sm">
+                <a href="#" class="font-medium text-indigo-700 hover:text-indigo-900">View all</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white overflow-hidden shadow rounded-lg">
+        <div class="p-5">
+            <div class="flex items-center">
+                <div class="flex-shrink-0 bg-green-500 rounded-md p-3">
+                    <i class="fas fa-trophy text-white text-xl"></i>
+                </div>
+                <div class="ml-5 w-0 flex-1">
+                    <dl>
+                        <dt class="text-sm font-medium text-gray-500 truncate">Active Tournaments</dt>
+                        <dd class="flex items-baseline">
+                            <div class="text-2xl font-semibold text-gray-900" id="active-tournaments">0</div>
+                            <div class="ml-2 flex items-baseline text-sm font-semibold text-green-600">
+                                <span class="sr-only">Increased by</span>
+                                <span id="tournament-growth">0</span> new
+                            </div>
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+        <div class="bg-gray-50 px-5 py-3">
+            <div class="text-sm">
+                <a href="#" class="font-medium text-indigo-700 hover:text-indigo-900">View all</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white overflow-hidden shadow rounded-lg">
+        <div class="p-5">
+            <div class="flex items-center">
+                <div class="flex-shrink-0 bg-yellow-500 rounded-md p-3">
+                    <i class="fas fa-newspaper text-white text-xl"></i>
+                </div>
+                <div class="ml-5 w-0 flex-1">
+                    <dl>
+                        <dt class="text-sm font-medium text-gray-500 truncate">News Articles</dt>
+                        <dd class="flex items-baseline">
+                            <div class="text-2xl font-semibold text-gray-900" id="total-news">0</div>
+                            <div class="ml-2 flex items-baseline text-sm font-semibold text-green-600">
+                                <span class="sr-only">Increased by</span>
+                                <span id="news-growth">0</span> new
+                            </div>
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+        <div class="bg-gray-50 px-5 py-3">
+            <div class="text-sm">
+                <a href="#" class="font-medium text-indigo-700 hover:text-indigo-900">Manage News</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white overflow-hidden shadow rounded-lg">
+        <div class="p-5">
+            <div class="flex items-center">
+                <div class="flex-shrink-0 bg-red-500 rounded-md p-3">
+                    <i class="fas fa-envelope text-white text-xl"></i>
+                </div>
+                <div class="ml-5 w-0 flex-1">
+                    <dl>
+                        <dt class="text-sm font-medium text-gray-500 truncate">Unread Messages</dt>
+                        <dd class="flex items-baseline">
+                            <div class="text-2xl font-semibold text-gray-900" id="unread-messages">0</div>
+                            <div class="ml-2 flex items-baseline text-sm font-semibold text-red-600">
+                                <span class="sr-only">Unread</span>
+                                <span id="messages-growth">0</span> new
+                            </div>
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+        <div class="bg-gray-50 px-5 py-3">
+            <div class="text-sm">
+                <a href="#" class="font-medium text-indigo-700 hover:text-indigo-900">View messages</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="bg-white shadow rounded-lg mb-8">
+    <div class="px-6 py-5 border-b border-gray-200">
+        <h3 class="text-lg leading-6 font-medium text-gray-900">Recent Activity</h3>
+    </div>
+    <div class="bg-white overflow-hidden">
+        <ul class="divide-y divide-gray-200" id="recent-activity">
+            <!-- Activity items will be loaded here -->
+            <li class="p-6 text-center text-gray-500">
+                Loading recent activity...
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="bg-white shadow rounded-lg overflow-hidden">
+        <div class="px-6 py-5 border-b border-gray-200">
+            <h3 class="text-lg leading-6 font-medium text-gray-900">Quick Actions</h3>
+        </div>
+        <div class="p-6">
+            <div class="grid grid-cols-2 gap-4">
+                <a href="#" class="p-4 border border-gray-200 rounded-lg text-center hover:bg-gray-50 transition-colors">
+                    <i class="fas fa-user-plus text-indigo-600 text-2xl mb-2"></i>
+                    <p class="text-sm font-medium text-gray-900">Add Member</p>
+                </a>
+                <a href="#" class="p-4 border border-gray-200 rounded-lg text-center hover:bg-gray-50 transition-colors">
+                    <i class="fas fa-trophy text-green-600 text-2xl mb-2"></i>
+                    <p class="text-sm font-medium text-gray-900">New Tournament</p>
+                </a>
+                <a href="#" class="p-4 border border-gray-200 rounded-lg text-center hover:bg-gray-50 transition-colors">
+                    <i class="fas fa-newspaper text-yellow-600 text-2xl mb-2"></i>
+                    <p class="text-sm font-medium text-gray-900">Post News</p>
+                </a>
+                <a href="#" class="p-4 border border-gray-200 rounded-lg text-center hover:bg-gray-50 transition-colors">
+                    <i class="fas fa-envelope text-red-600 text-2xl mb-2"></i>
+                    <p class="text-sm font-medium text-gray-900">Send Newsletter</p>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white shadow rounded-lg overflow-hidden">
+        <div class="px-6 py-5 border-b border-gray-200">
+            <h3 class="text-lg leading-6 font-medium text-gray-900">System Status</h3>
+        </div>
+        <div class="p-6">
+            <div class="space-y-4">
+                <div>
+                    <div class="flex justify-between text-sm font-medium text-gray-900 mb-1">
+                        <span>Database</span>
+                        <span class="text-green-600">Operational</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                        <div class="bg-green-600 h-2.5 rounded-full" style="width: 100%"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex justify-between text-sm font-medium text-gray-900 mb-1">
+                        <span>Storage</span>
+                        <span>65% used</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                        <div class="bg-blue-600 h-2.5 rounded-full" style="width: 65%"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex justify-between text-sm font-medium text-gray-900 mb-1">
+                        <span>Memory</span>
+                        <span>42% used</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                        <div class="bg-purple-600 h-2.5 rounded-full" style="width: 42%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-6 pt-6 border-t border-gray-200">
+                <div class="flex items-center justify-between text-sm">
+                    <span class="text-gray-500">Last updated: <span id="last-updated">Just now</span></span>
+                    <button class="text-indigo-600 hover:text-indigo-900 font-medium">
+                        <i class="fas fa-sync-alt mr-1"></i> Refresh
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Fetch dashboard stats when the page loads
+document.addEventListener('DOMContentLoaded', function() {
+    fetch('/admin/api/dashboard/stats')
+        .then(response => response.json())
+        .then(data => {
+            // Update the stats on the page
+            document.getElementById('total-members').textContent = data.members || 0;
+            document.getElementById('active-tournaments').textContent = data.tournaments || 0;
+            document.getElementById('total-news').textContent = data.news || 0;
+            document.getElementById('unread-messages').textContent = data.messages || 0;
+            
+            // You can update other elements similarly
+            // document.getElementById('member-growth').textContent = data.member_growth || 0;
+            // document.getElementById('tournament-growth').textContent = data.tournament_growth || 0;
+            // document.getElementById('news-growth').textContent = data.news_growth || 0;
+            // document.getElementById('messages-growth').textContent = data.messages_growth || 0;
+        })
+        .catch(error => {
+            console.error('Error fetching dashboard stats:', error);
+        });
+});
+</script>
+{% endblock %}
